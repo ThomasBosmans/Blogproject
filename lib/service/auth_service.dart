@@ -6,11 +6,30 @@ class AuthService {
     UserDto(username: 'Franky', password: 'Franky123!'),
   ];
 
-  Future<bool> login(String name, String password) async {
-    await Future.delayed(const Duration(milliseconds: 300));
+  String? _authToken;
 
-    return _users.any(
-          (user) => user.username == name && user.password == password,
-    );
+  Future<String?> login(String name, String password) async {
+    
+    try {
+      final userExists = _users.any((u) => 
+        u.username == name &&
+        u.password == password
+      );
+
+      if (userExists){
+        _authToken = "mocked_token_$name";
+        return _authToken;
+      } else {
+        return null;
+      }
+    } catch (e) {
+      return null;
+    }
   }
+
+  Future<void> logout() async {
+    _authToken = null;
+  }
+
+  bool isAuthenticated() => _authToken != null;
 }

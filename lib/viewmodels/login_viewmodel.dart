@@ -16,10 +16,10 @@ class LoginViewModel extends ChangeNotifier {
     try {
       final response = await _authService.login(username, password);
 
-      if (!response){
-        error = "Invalid login";
+      if (response == null || response.isEmpty){
+        error = "Login failed";
       }
-      return response;
+      return true;
 
     } catch (err){
       error = "Something went wrong: $err";
