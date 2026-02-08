@@ -8,7 +8,7 @@ class LoginViewModel extends ChangeNotifier {
 
   LoginViewModel(this._authService);
 
-  Future<bool> login(String username, String password) async {
+  Future<String> login(String username, String password) async {
     isLoading = true;
     error = null;
     notifyListeners();
@@ -17,13 +17,12 @@ class LoginViewModel extends ChangeNotifier {
       final response = await _authService.login(username, password);
 
       if (response == null || response.isEmpty){
-        error = "Login failed";
+        return "Invalid username or password.";
       }
-      return true;
+      return "Login successful.";
 
     } catch (err){
-      error = "Something went wrong: $err";
-      return false;
+      return "Something went wrong: $err";
 
     } finally {
       isLoading = false;

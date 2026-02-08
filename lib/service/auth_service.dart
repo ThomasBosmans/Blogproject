@@ -8,6 +8,8 @@ class AuthService {
 
   String? _authToken;
 
+  bool isAuthenticated() => _authToken != null;
+
   Future<String?> login(String name, String password) async {
     
     try {
@@ -27,9 +29,8 @@ class AuthService {
     }
   }
 
-  Future<void> logout() async {
+  Future<bool> logout() async {
     _authToken = null;
+    return true;
   }
-
-  bool isAuthenticated() => _authToken != null;
 }
