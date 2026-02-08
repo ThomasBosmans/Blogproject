@@ -27,8 +27,4 @@ class BlogService {
   Future<List<BlogDto>> fetchBlogs() async {
     return _blogs;
   }
-
-  Future<void> fetchImage(String url) async {
-    
-  }
 }
